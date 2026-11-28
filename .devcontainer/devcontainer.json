@@ -1,0 +1,13 @@
+{
+  "name": "TP OS Diagnostic (1h)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y gcc python3 procps psmisc && chmod +x tp_os/*.sh && cd tp_os && gcc -Wall -Wextra -o synchro synchro.c && gcc -Wall -Wextra -pthread -o compteur_bug compteur_bug.c && gcc -Wall -Wextra -pthread -o compteur_mutex_local compteur_mutex_local.c && gcc -Wall -Wextra -pthread -o compteur_sem compteur_sem.c",
+  "customizations": {
+    "vscode": {
+      "extensions": []
+    }
+  }
+}
